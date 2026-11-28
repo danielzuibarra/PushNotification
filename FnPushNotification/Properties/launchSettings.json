@@ -1,0 +1,15 @@
+{
+  "profiles": {
+    "FnPushNotification": {
+      "commandName": "Project",
+      "commandLineArgs": "--port 7060"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker",
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
+      "containerRunArguments": "--init",
+      "httpPort": 32691,
+      "useSSL": false
+    }
+  }
+}
