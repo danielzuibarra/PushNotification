@@ -220,19 +220,6 @@ Provide the required application settings to the container at runtime using your
 
 `NotificationsVisualizer` presents a notification bell/list, listens for the `newNotification` SignalR event, and provides sample pages for notification types 9 and 12. Its API URL is configured using `FunctionApi:ApiConnectionString`.
 
-## Tests
-
-No test project is currently present in the repository.
-
-> **Manual setup:** Add a test project and document the test command when tests are introduced.
-
-## Contributing
-
-> **Manual setup:** Confirm whether contributions are accepted and add the preferred workflow for issues, branches, and pull requests.
-
-## License
-
-> **Manual setup:** Choose the project license and add the corresponding `LICENSE` file. No license is currently included.
 
 ## Contact
 
