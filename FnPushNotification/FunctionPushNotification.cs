@@ -38,7 +38,7 @@ public static class FunctionPushNotification
             Notification = notification,
             SignalRMessage = new SignalRMessageAction("newNotification")
             {
-                UserId = notification.IdUser.ToString(),
+                // UserId = notification.IdUser.ToString(),
                 Arguments = [notification]
             }
         };
