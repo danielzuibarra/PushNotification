@@ -6,7 +6,7 @@ An Azure Functions application built with the .NET 10 isolated worker model. It 
 
 ## Demo
 
-![FnPushNotification demo](https://github.com/danielzuibarra/PushNotification/blob/master/fnpushnotification-demo.gif)
+<img src="https://github.com/danielzuibarra/PushNotification/blob/master/fnpushnotification-demo.gif" alt="FnPushNotification demo" width="480">
 
 ### Demo flow
 
