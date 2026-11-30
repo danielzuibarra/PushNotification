@@ -4,6 +4,32 @@ An Azure Functions application built with the .NET 10 isolated worker model. It 
 
 > **Project status:** This repository is a demonstration/prototype. The notification API currently uses a hardcoded user ID, and the HTTP endpoints are anonymous except for the message seeding endpoint. Add authentication and authorization before using it with real users or data.
 
+## Demo
+
+![FnPushNotification demo](https://github.com/danielzuibarra/PushNotification/blob/master/fnpushnotification-demo.gif)
+
+### Demo flow
+
+1. The NotificationsVisualizer opens with an empty notification list.
+2. A `POST` request is sent to `/api/messages/seed` to enqueue sample notifications in Azure Service Bus.
+3. The `processPushNotification` Azure Function reads each message from the queue.
+4. The function stores each notification in the `Notifications` table in Azure Table Storage and sends it to the corresponding user through Azure SignalR Service.
+5. The visualizer receives the `newNotification` event in real time, displays a toast message, and adds the notification to the list.
+6. The demo includes three notification types:
+   - **Type 0:** A generic notification that requires no further action. Clicking it deletes the notification without opening another view.
+   - **Type 9:** Clicking it deletes the notification and opens the dedicated Type 9 view, which displays the request ID.
+   - **Type 12:** Clicking it deletes the notification and opens the dedicated Type 12 view, which displays the request ID.
+7. The notification list can be loaded again from the API, which retrieves the user's stored notifications from Table Storage.
+8. Finally, the user clicks **Mark all as read**. The visualizer sends one request to delete all notifications for that user, clears the list, and displays a toast confirming that the notifications were deleted.
+
+### Notification types
+
+| Type | Behavior |
+|---|---|
+| `0` | Generic notification; clicking it deletes the notification without navigation. |
+| `9` | Opens the Type 9 view with the request ID. |
+| `12` | Opens the Type 12 view with the request ID. |
+
 ## Contents
 
 - [Architecture](#architecture)
